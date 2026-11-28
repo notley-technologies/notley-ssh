@@ -57,7 +57,7 @@ jobs:
           TAURI_SIGNING_PRIVATE_KEY_PASSWORD: ${{ secrets.TAURI_SIGNING_PRIVATE_KEY_PASSWORD }}
         with:
           tagName: ${{ github.ref_name }}
-          releaseName: Notley SSH ${{ github.ref_name }}
+          releaseName: ${{ github.ref_name }}
           releaseBody: See the changes below. Installers are unsigned for now, so Windows SmartScreen and macOS Gatekeeper will warn on first launch.
           releaseDraft: true
           prerelease: false
