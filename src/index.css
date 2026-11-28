@@ -1,0 +1,109 @@
+@import "tailwindcss";
+@import "tw-animate-css";
+@import "shadcn/tailwind.css";
+@import "@fontsource-variable/geist";
+@import "@fontsource-variable/geist-mono";
+@import "@fontsource-variable/geist-mono/wght-italic.css";
+@import "@fontsource-variable/jetbrains-mono";
+@import "@fontsource-variable/jetbrains-mono/wght-italic.css";
+@import "@fontsource-variable/fira-code";
+@import "@fontsource-variable/source-code-pro";
+@import "@fontsource-variable/source-code-pro/wght-italic.css";
+@import "@fontsource/ibm-plex-mono/latin-400.css";
+@import "@fontsource/ibm-plex-mono/latin-400-italic.css";
+@import "@fontsource/ibm-plex-mono/latin-700.css";
+@import "@fontsource/ibm-plex-mono/latin-700-italic.css";
+@import "@xterm/xterm/css/xterm.css";
+@import "./styles/notley.css";
+
+/*
+ * Type scale: four sizes, used everywhere.
+ *   text-xs       12px  captions, metadata, badges, shortcuts, mono labels
+ *   text-sm       14px  body, controls, menus, lists (the default)
+ *   text-base     16px  section and fly-out titles
+ *   text-display  22px  page titles
+ * The terminal and editor follow the font size chosen in Appearance.
+ */
+@theme {
+  --text-display: 1.375rem;
+  --text-display--line-height: 1.25;
+}
+
+/* The app is a desktop window, not a page: no page scroll, no gutter. */
+html,
+body,
+#root {
+  height: 100%;
+  overflow: hidden;
+  scrollbar-gutter: auto;
+}
+
+body {
+  font-size: var(--text-sm);
+  line-height: var(--text-sm--line-height);
+  user-select: none;
+  -webkit-user-select: none;
+}
+
+input,
+textarea,
+[contenteditable],
+.selectable {
+  user-select: text;
+  -webkit-user-select: text;
+}
+
+/* Thin, themed scrollbars everywhere. */
+* {
+  scrollbar-width: thin;
+  scrollbar-color: color-mix(in oklab, var(--foreground) 22%, transparent) transparent;
+}
+
+/* xterm: let the pane's background show and keep the viewport tidy. */
+.xterm {
+  height: 100%;
+  padding: 6px 4px 4px 10px;
+}
+.xterm .xterm-viewport {
+  background-color: transparent !important;
+}
+.term-host {
+  position: absolute;
+  inset: 0;
+}
+
+/* Ghost suggestion drawn over the terminal at the cursor. */
+.ghost-text {
+  position: absolute;
+  pointer-events: none;
+  white-space: pre;
+  opacity: 0.42;
+  z-index: 5;
+}
+
+.focus-ring-pane[data-focused="true"] {
+  box-shadow: inset 0 0 0 1px color-mix(in oklab, var(--signal) 70%, transparent);
+}
+
+@keyframes pulse-dot {
+  50% {
+    opacity: 0.35;
+  }
+}
+.pulse-dot {
+  animation: pulse-dot 1.2s ease-in-out infinite;
+}
+
+/* Output alert: the pane header flashes in the accent color. */
+@keyframes alert-flash {
+  0%,
+  40% {
+    background: color-mix(in oklab, var(--signal) 45%, transparent);
+  }
+  100% {
+    background: transparent;
+  }
+}
+.alert-flash {
+  animation: alert-flash 1.6s ease-out;
+}
